@@ -18,13 +18,20 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolygonOptions;
 
 public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
+    //Este es el mapa a utilizar
+
     private GoogleMap myMap;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.map);
+
+        //Cargar el frafmento del mapa}
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
+
     }
     @Override
     public void onMapReady(GoogleMap googleMap){
@@ -39,8 +46,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
         PolygonOptions polygonOptions = new PolygonOptions()
                 .add(punto1,punto2,punto3,punto4)
-                .strokeColor(0xFFFF000)
-                .fillColor(0xFFFF000)
+                .strokeColor(0x7FFF0000)
+                .fillColor(0x7FFF0000)
                 .strokeWidth(5);
         myMap.addPolygon(polygonOptions);
 
@@ -49,9 +56,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         agregarMarcador(punto3,"4toAnillo3");
         agregarMarcador(punto4,"4toAnillo4");
 
-        MarkerOptions options = new MarkerOptions().position(santacruz).title("Mi casa");
-        options.icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE));
-        myMap.addMarker(options);
+
 
     }
     private void agregarMarcador(LatLng posicion, String titulo){
@@ -60,9 +65,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                 .title(titulo)
                 .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
     }
-    @Override
-    public void onPointerCaptureChanged(boolean hasCapture){
-        super.onPointerCaptureChanged(hasCapture);
-    }
+
 }
 
